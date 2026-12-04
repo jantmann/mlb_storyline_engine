@@ -1,2 +1,6 @@
 /venv
 /logs
+*.duckdb
+*.duckdb.wal
+target/
+dbt_packages/
