@@ -4,3 +4,4 @@
 *.duckdb.wal
 target/
 dbt_packages/
+.sqlfluff
