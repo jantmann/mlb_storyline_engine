@@ -3,9 +3,6 @@ version: '1.0.0'
 
 profile: 'mlb_analytics'
 
-# These configurations specify where dbt should look for different types of files.
-# The `model-paths` config, for example, states that models in this project can be
-# found in the "models/" directory. You probably won't need to change these!
 model-paths: ["models"]
 analysis-paths: ["analyses"]
 test-paths: ["tests"]
@@ -13,28 +10,45 @@ seed-paths: ["seeds"]
 macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
 
+target-path: "target"        # directory which will store compiled SQL files
 clean-targets:         # directories to be removed by `dbt clean`
   - "target"
   - "dbt_packages"
 
-
 # Configuring models
 # Full documentation: https://docs.getdbt.com/docs/configuring-models
 
-# In this example config, we tell dbt to build all models in the example/
-# directory as views. These settings can be overridden in the individual model
-# files using the `{{ config(...) }}` macro.
 models:
   mlb_analytics:
     example:
       +materialized: view
 
-    # staging: 
+    # base: 
     #   +materialized: view
+    #   +schema: base
 
-    # intermediate:
+    # silver:
     #   +materialized: view
+    #   +schema: silver
+    #   +persist_docs:
+    #     relation: true
+    #     columns: true
     
-    # marts:
-    #   +materialized: view
-    
+    # gold:
+    #   +materialized: incremental
+    #   +schema: gold
+    #   +on_schema_change: sync_all_columns  # adds new columns to existing table, removes columns that are now missing. Inclusive of data type changes
+    #   +persist_docs:
+    #     relation: true
+    #     columns: true
+
+snapshots:
+  mlb_analytics:
+    +schema: snapshots      
+    +full_refresh: false
+
+seeds: 
+  mlb_analytics:
+    +enabled: true
+    +schema: seeds
+    +quote_columns: false
