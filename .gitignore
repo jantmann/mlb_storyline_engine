@@ -1,7 +1,14 @@
 /venv
+
+## dbt logs, packages, and target
 /logs
-*.duckdb
-*.duckdb.wal
 target/
 dbt_packages/
+package-lock.yml
+
+## DuckDB 
+*.duckdb
+*.duckdb.wal
+
+## Extra stuff (formatting, etc.)
 .sqlfluff
