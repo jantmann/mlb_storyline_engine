@@ -3,3 +3,5 @@ packages:
     version: [">=1.0.0", "<2.0.0"]
   - package: metaplane/dbt_expectations
     version: 0.10.10
+  - package: EqualExperts/dbt_unit_testing
+    version: 0.4.20
