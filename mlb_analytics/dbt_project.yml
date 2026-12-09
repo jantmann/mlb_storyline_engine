@@ -23,9 +23,9 @@ models:
     example:
       +materialized: view
 
-    # base: 
-    #   +materialized: view
-    #   +schema: base
+    base: 
+      +schema: base
+      +materialized: table
 
     # silver:
     #   +materialized: view
