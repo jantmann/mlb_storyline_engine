@@ -1,0 +1,12 @@
+
+version: 2
+
+models:
+  - name: games
+    description: "A table containing information about MLB games"
+    columns:
+      - name: game_pk
+        description: "The primary key for this table"
+        data_tests:
+          - unique
+          - not_null

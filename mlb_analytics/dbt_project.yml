@@ -20,9 +20,6 @@ clean-targets:         # directories to be removed by `dbt clean`
 
 models:
   mlb_analytics:
-    example:
-      +materialized: view
-
     base: 
       +schema: base
       +materialized: table
@@ -49,6 +46,6 @@ snapshots:
 
 seeds: 
   mlb_analytics:
-    +enabled: true
     +schema: seeds
+    +enabled: true
     +quote_columns: false
