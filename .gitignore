@@ -1,4 +1,5 @@
 /venv
+raw/
 
 ## dbt logs, packages, and target
 /logs
