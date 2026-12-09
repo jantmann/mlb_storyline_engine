@@ -1,6 +1,7 @@
+import argparse
 import json
-import sys
-from datetime import datetime, timezone
+import time
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import duckdb
@@ -53,11 +54,30 @@ def load_to_duckdb(path: Path, game_date: str) -> None:
     con.execute("COMMIT")
     con.close()
 
+def date_range(start: date, end: date):
+    """Yield every date from start to end, inclusive."""
+    d = start
+    while d <= end:
+        yield d
+        d += timedelta(days=1)
+
+
 if __name__ == "__main__":
-    game_date = sys.argv[1] if len(sys.argv) > 1 else "2026-09-01"
-    
+    parser = argparse.ArgumentParser(description="Load MLB schedule data into DuckDB.")
+    parser.add_argument("--start", type=date.fromisoformat, help="First date, YYYY-MM-DD")
+    parser.add_argument("--end", type=date.fromisoformat, help="Last date, YYYY-MM-DD")
+    args = parser.parse_args()
+
+    # Default (the daily run): yesterday and today
+    today = date.today()
+    start = args.start or today - timedelta(days=1)
+    end = args.end or args.start or today  # one date if only --start is given
+
     session = make_session()
-    payload = fetch_schedule(session, game_date)
-    path = save_raw(payload, game_date)
-    load_to_duckdb(path, game_date)
-    print(f"Loaded {game_date}: {payload.get('totalGames')} games")
+    for d in date_range(start, end):
+        day = d.isoformat()
+        payload = fetch_schedule(session, day)
+        path = save_raw(payload, day)
+        load_to_duckdb(path, day)
+        print(f"Loaded {day}: {payload.get('totalGames')} games")
+        time.sleep(1)  # be polite to MLB's servers between calls
