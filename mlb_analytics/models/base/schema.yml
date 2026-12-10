@@ -4,9 +4,13 @@ version: 2
 models:
   - name: games
     description: "A table containing information about MLB games"
+    tests:
+      - dbt_utils.unique_combination_of_columns: # postponed games mean multiple records for the same game_pk 
+          combination_of_columns:
+            - game_pk
+            - game_date
     columns:
       - name: game_pk
         description: "The primary key for this table"
         data_tests:
-          - unique
           - not_null
