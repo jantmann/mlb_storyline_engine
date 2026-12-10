@@ -13,6 +13,7 @@ SELECT
     json_extract_string(game, '$.gamePk') AS game_pk,
     json_extract_string(game, '$.gameGuid') AS game_guid,
     json_extract_string(game, '$.gameType') AS game_type,
+    json_extract_string(game, '$.status.abstractGameState') AS abstract_game_state,
     json_extract_string(game, '$.season') AS season,
     json_extract_string(game, '$.teams.away.team.id') AS away_team_id,
     json_extract_string(game, '$.teams.away.team.name') AS away_team_name,
