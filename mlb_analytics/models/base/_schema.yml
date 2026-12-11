@@ -14,3 +14,15 @@ models:
         description: "The primary key for this table"
         data_tests:
           - not_null
+  - name: boxscores
+    description: "A table containing information about MLB boxscores"
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - game_pk
+            - team_id
+    columns:
+      - name: game_pk
+        description: "The primary key for this table"
+        data_tests:
+          - not_null

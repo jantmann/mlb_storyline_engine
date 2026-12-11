@@ -5,3 +5,4 @@ sources:
     schema: raw
     tables:
       - name: schedule
+      - name: boxscore
