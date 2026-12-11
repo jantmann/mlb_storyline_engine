@@ -1,6 +1,7 @@
 /venv
 .env
 raw/
+mlb_analytics/.sqlfluff
 
 ## dbt logs, packages, and target
 /logs
