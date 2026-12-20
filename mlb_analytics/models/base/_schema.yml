@@ -14,8 +14,9 @@ models:
         description: "The primary key for this table"
         data_tests:
           - not_null
-  - name: boxscores
-    description: "A table containing information about MLB boxscores"
+
+  - name: team_boxscores
+    description: "A table containing information about MLB boxscores for respective teams"
     tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
@@ -23,6 +24,23 @@ models:
             - team_id
     columns:
       - name: game_pk
+        description: "The primary key for this table"
+        data_tests:
+          - not_null
+
+  - name: pitching_boxscores
+    description: "A table containing information about MLB boxscores for pitchers"
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - game_pk
+            - player_id
+    columns:
+      - name: game_pk
+        description: "The primary key for this table"
+        data_tests:
+          - not_null
+      - name: player_id
         description: "The primary key for this table"
         data_tests:
           - not_null
