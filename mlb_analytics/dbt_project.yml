@@ -39,13 +39,13 @@ models:
     #     relation: true
     #     columns: true
 
-snapshots:
-  mlb_analytics:
-    +schema: snapshots      
-    +full_refresh: false
+# snapshots:
+#   mlb_analytics:
+#     +schema: snapshots      
+#     +full_refresh: false
 
-seeds: 
-  mlb_analytics:
-    +schema: seeds
-    +enabled: true
-    +quote_columns: false
+# seeds: 
+#   mlb_analytics:
+#     +schema: seeds
+#     +enabled: true
+#     +quote_columns: false
